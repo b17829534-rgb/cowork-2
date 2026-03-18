@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RRC — Co-Working Space</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --orange:#f26522;--orange-lt:#ff8c4b;--orange-pale:#fff3ec;
+  --ink:#1a1208;--body:#3d3228;--muted:#9e8e80;
+  --white:#ffffff;--off-white:#faf9f7;--border:#ede8e2;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden;cursor:none}
+#cur{position:fixed;width:10px;height:10px;background:var(--orange);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s,height .25s}
+#curR{position:fixed;width:38px;height:38px;border:1.5px solid rgba(242,101,34,.45);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#f5f5f5}::-webkit-scrollbar-thumb{background:var(--orange);border-radius:2px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:26px 64px;display:flex;align-items:center;justify-content:space-between;transition:background .4s,padding .4s,box-shadow .4s}
+nav.scrolled{background:rgba(255,255,255,.95);backdrop-filter:blur(18px);padding:16px 64px;box-shadow:0 1px 0 var(--border)}
+.nav-logo{font-family:'DM Sans',sans-serif;font-weight:800;font-size:1.55rem;letter-spacing:-.02em;color:var(--white);text-decoration:none}
+nav.scrolled .nav-logo{color:var(--ink)}
+.nav-logo span{color:var(--orange)}
+.nav-links{display:flex;gap:38px;list-style:none}
+.nav-links a{font-size:.82rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.7);text-decoration:none;transition:color .3s;position:relative}
+nav.scrolled .nav-links a{color:var(--muted)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+.nav-links a:hover{color:var(--orange)!important}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{background:var(--orange)!important;color:var(--white)!important;padding:10px 24px;border-radius:4px;font-weight:700!important}
+.nav-cta::after{display:none!important}
+
+/* HERO SLIDER */
+/* .hero{position:relative;height:100vh;min-height:640px;display:flex;align-items:flex-end;overflow:hidden}
+.hero-slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 7s ease}
+.slide.active img{transform:scale(1)}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(26,18,8,.75) 0%,rgba(26,18,8,.32) 55%,rgba(26,18,8,.06) 100%)} */
+
+/* slide dots */
+/* .slide-dots{position:absolute;bottom:44px;left:64px;z-index:10;display:flex;gap:10px;align-items:center}
+.dot{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.35);cursor:pointer;transition:width .4s,background .4s}
+.dot.active{width:32px;background:var(--orange)} */
+
+/* slide thumbnails */
+/* .slide-thumbs{position:absolute;right:64px;top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:10px}
+.thumb{width:68px;height:50px;overflow:hidden;border:2px solid transparent;border-radius:4px;cursor:pointer;opacity:.5;transition:opacity .3s,border-color .3s}
+.thumb.active{opacity:1;border-color:var(--orange)}
+.thumb img{width:100%;height:100%;object-fit:cover} */
+
+/* slide counter */
+/* .slide-counter{position:absolute;bottom:44px;right:64px;z-index:10;font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;color:rgba(255,255,255,.5)}
+.slide-counter span{color:var(--white)} */
+
+/* hero content */
+/* .hero-content{position:relative;z-index:5;padding:0 64px 110px;max-width:700px}
+.hero-label{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:28px;opacity:0;transform:translateY(16px);animation:fadeUp .8s .3s forwards}
+.hero-label::before{content:'';width:28px;height:1.5px;background:var(--orange)}
+.hero-title{font-family:'DM Sans',sans-serif;font-size:clamp(3rem,5.5vw,6rem);font-weight:800;line-height:.94;letter-spacing:-.03em;color:var(--white);margin-bottom:28px;opacity:0;transform:translateY(24px);animation:fadeUp 1s .5s forwards}
+.hero-title em{font-style:normal;color:var(--orange)}
+.hero-desc{font-size:1rem;line-height:1.75;font-weight:300;color:rgba(255,255,255,.62);max-width:440px;margin-bottom:44px;opacity:0;transform:translateY(20px);animation:fadeUp .9s .7s forwards}
+.hero-actions{display:flex;align-items:center;gap:20px;opacity:0;animation:fadeUp .9s .9s forwards}
+.btn-orange{background:var(--orange);color:var(--white);padding:15px 36px;border-radius:4px;font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;transition:background .3s,transform .3s,box-shadow .3s;box-shadow:0 4px 24px rgba(242,101,34,.35)}
+.btn-orange:hover{background:var(--orange-lt);transform:translateY(-2px);box-shadow:0 10px 36px rgba(242,101,34,.45)}
+.btn-outline-w{border:1.5px solid rgba(255,255,255,.35);color:var(--white);padding:14px 32px;border-radius:4px;font-weight:600;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:border-color .3s,background .3s}
+.btn-outline-w:hover{border-color:var(--white);background:rgba(255,255,255,.1)} */
+
+/* hero stats */
+/* .hero-stats{position:absolute;right:64px;bottom:44px;display:flex;gap:0;z-index:10;opacity:0;animation:fadeUp 1s 1.1s forwards}
+.hstat{padding:20px 28px;background:rgba(255,255,255,.1);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.15);text-align:center}
+.hstat:first-child{border-right:none;border-radius:6px 0 0 6px}
+.hstat:last-child{border-radius:0 6px 6px 0}
+.hstat-n{font-family:'Syne',sans-serif;font-weight:800;font-size:1.75rem;color:var(--white);line-height:1;display:block}
+.hstat-l{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:4px;display:block} */
+/* ══════════════════════ VIDEO HERO ══════════════════════ */
+.hero{
+  position:relative;
+  height:100vh;min-height:640px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+ 
+/* ── Video background ── */
+.hero-video-wrap{
+  position:absolute;inset:0;z-index:0;
+  overflow:hidden;
+}
+.hero-video-wrap video{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  display:block;
+  transform:scale(1.04);            /* tiny over-scale → no edge bleed */
+  transition:transform 12s ease;
+}
+.hero-video-wrap.loaded video{ transform:scale(1); }
+ 
+/* Multi-layer veil: dark + orange tint + grain */
+.hero-veil{
+  position:absolute;inset:0;z-index:1;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(10,8,4,.55)   0%,
+      rgba(10,8,4,.25)  30%,
+      rgba(10,8,4,.30)  70%,
+      rgba(10,8,4,.80) 100%
+    ),
+    radial-gradient(ellipse 80% 55% at 50% 48%,
+      rgba(242,101,34,.18) 0%, transparent 65%
+    );
+}
+.hero-veil::after{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  opacity:.4;pointer-events:none;
+}
+ 
+/* Mute / unmute button */
+.hero-mute-btn{
+  position:absolute;bottom:40px;right:64px;z-index:10;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+  border:1.5px solid rgba(255,255,255,.25);
+  color:var(--white);font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .3s,border-color .3s;
+}
+.hero-mute-btn:hover{background:var(--orange);border-color:var(--orange)}
+ 
+/* ── Centre content ── */
+.hero-content{
+  position:relative;z-index:5;
+  text-align:center;
+  padding:0 40px;
+  max-width:860px;
+}
+.hero-label{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:28px;
+  opacity:0;transform:translateY(16px);
+  animation:fadeUp .8s .3s forwards;
+}
+.hero-label::before,.hero-label::after{
+  content:'';display:block;width:28px;height:1.5px;background:var(--orange);
+}
+.hero-title{
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(3rem,7vw,7rem);
+  font-weight:800;line-height:.9;letter-spacing:-.04em;
+  color:var(--white);margin-bottom:26px;
+  opacity:0;transform:translateY(28px);
+  animation:fadeUp 1s .5s forwards;
+}
+.hero-title em{font-style:normal;color:var(--orange)}
+.hero-title .outline{
+  color:transparent;
+  -webkit-text-stroke:2px rgba(255,255,255,.6);
+}
+.hero-desc{
+  font-size:clamp(.9rem,1.6vw,1.1rem);line-height:1.78;font-weight:300;
+  color:rgba(255,255,255,.62);
+  max-width:520px;margin:0 auto 44px;
+  opacity:0;transform:translateY(20px);
+  animation:fadeUp .9s .7s forwards;
+}
+.hero-actions{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  flex-wrap:wrap;
+  opacity:0;animation:fadeUp .9s .9s forwards;
+}
+.btn-orange{background:var(--orange);color:var(--white);padding:16px 40px;border-radius:4px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .3s,transform .3s,box-shadow .3s;box-shadow:0 6px 28px rgba(242,101,34,.4);position:relative;overflow:hidden}
+.btn-orange::before{content:'';position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);transition:left .5s}
+.btn-orange:hover::before{left:130%}
+.btn-orange:hover{background:var(--orange-lt);transform:translateY(-2px);box-shadow:0 12px 40px rgba(242,101,34,.5)}
+.btn-outline-w{border:1.5px solid rgba(255,255,255,.38);color:var(--white);padding:15px 36px;border-radius:4px;font-weight:600;font-size:.88rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;transition:border-color .3s,background .3s;background:rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+.btn-outline-w:hover{border-color:var(--white);background:rgba(255,255,255,.14)}
+ 
+/* ── Bottom stats bar ── */
+.hero-stats{
+  position:absolute;bottom:0;left:0;right:0;
+  z-index:6;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:rgba(10,8,4,.55);
+  backdrop-filter:blur(20px);
+  border-top:1px solid rgba(255,255,255,.08);
+  opacity:0;animation:fadeUp 1s 1.1s forwards;
+}
+.hstat{
+  padding:22px 20px;text-align:center;
+  border-right:1px solid rgba(255,255,255,.07);
+  transition:background .3s;
+}
+.hstat:last-child{border-right:none}
+.hstat:hover{background:rgba(242,101,34,.1)}
+.hstat-n{font-family:'DM Sans',sans-serif;font-weight:800;font-size:1.8rem;color:var(--white);line-height:1;display:block}
+.hstat-l{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:5px;display:block}
+ 
+/* ── Scroll-down cue ── */
+.hero-cue{
+  position:absolute;bottom:90px;left:50%;transform:translateX(-50%);
+  z-index:6;display:flex;flex-direction:column;align-items:center;gap:7px;
+  opacity:0;animation:fadeUp .9s 1.4s forwards;
+  cursor:pointer;
+}
+.hero-cue:hover .hcue-mouse{border-color:var(--orange)}
+.hcue-mouse{width:22px;height:34px;border:1.5px solid rgba(255,255,255,.35);border-radius:11px;display:flex;justify-content:center;padding-top:6px;transition:border-color .3s}
+.hcue-wheel{width:3px;height:6px;background:var(--orange);border-radius:2px;animation:hcueScroll 1.9s ease-in-out infinite}
+@keyframes hcueScroll{0%{opacity:1;transform:translateY(0)}70%{opacity:0;transform:translateY(8px)}100%{opacity:0;transform:translateY(0)}}
+.hcue-lbl{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+ 
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+ 
+/* ── Responsive ── */
+@media(max-width:1024px){
+  .hero-mute-btn{right:28px;bottom:100px}
+  .hero-content{padding:0 28px}
+  .hero-title{font-size:clamp(2.4rem,8vw,4.5rem)}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .hstat{padding:16px 12px}
+  .hstat-n{font-size:1.4rem}
+}
+@media(max-width:600px){
+  .hero{min-height:100svh}
+  .hero-content{padding:0 20px}
+  .hero-title{font-size:clamp(2rem,10vw,2.8rem);line-height:.95}
+  .hero-title .outline{-webkit-text-stroke-width:1.5px}
+  .hero-desc{font-size:.85rem}
+  .hero-actions{gap:12px}
+  .btn-orange,.btn-outline-w{width:100%;max-width:300px;text-align:center}
+  .hstat-n{font-size:1.2rem}
+  .hstat-l{font-size:.58rem}
+  .hstat{padding:14px 8px}
+  .hero-mute-btn{right:16px;bottom:90px;width:38px;height:38px;font-size:.85rem}
+  .hero-cue{bottom:82px}
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+/* MARQUEE */
+.marquee-strip{background:var(--orange);padding:13px 0;overflow:hidden}
+.marquee-inner{display:flex;white-space:nowrap;animation:marquee 22s linear infinite;width:max-content}
+.m-item{display:inline-flex;align-items:center;gap:18px;padding:0 22px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--white)}
+.m-dot{width:5px;height:5px;background:rgba(255,255,255,.45);border-radius:50%}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTION TAG */
+.stag{display:inline-flex;align-items:center;gap:10px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:18px}
+.stag::before{content:'';width:22px;height:2px;background:var(--orange)}
+
+/* ABOUT */
+.about{padding:120px 64px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;background:var(--white)}
+.about-title{font-family:'DM Sans',sans-serif;font-size:clamp(2rem,3.2vw,3.5rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin-bottom:22px}
+.about-title span{color:var(--orange)}
+.about-text{font-size:.95rem;line-height:1.8;color:var(--muted);margin-bottom:36px}
+.feat-list{display:flex;flex-direction:column;gap:14px}
+.feat-item{display:flex;align-items:center;gap:14px;font-size:.9rem;color:var(--body)}
+.feat-icon{width:42px;height:42px;border-radius:8px;background:var(--orange-pale);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;transition:background .3s}
+.feat-item:hover .feat-icon{background:var(--orange)}
+.about-imgs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:320px 200px;gap:14px}
+.a-img{overflow:hidden;border-radius:10px;position:relative}
+.a-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.a-img:hover img{transform:scale(1.06)}
+.a-img:first-child{grid-row:span 2}
+.a-shine{position:absolute;inset:0;border-radius:10px;background:linear-gradient(135deg,rgba(242,101,34,.12) 0%,transparent 60%);opacity:0;transition:opacity .3s}
+.a-img:hover .a-shine{opacity:1}
+
+/* SPACES */
+.spaces{padding:100px 64px;background:var(--off-white)}
+.spaces-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.spaces-title{font-family:'DM Sans',sans-serif;font-size:clamp(1.8rem,2.8vw,3rem);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.spaces-sub{max-width:300px;font-size:.88rem;line-height:1.7;color:var(--muted)}
+.spaces-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.s-card{background:var(--white);border-radius:12px;overflow:hidden;transition:transform .4s,box-shadow .4s;border:1px solid var(--border)}
+.s-card:hover{transform:translateY(-8px);box-shadow:0 24px 56px rgba(26,18,8,.1)}
+.s-card-img{height:230px;overflow:hidden;position:relative}
+.s-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.s-card:hover .s-card-img img{transform:scale(1.07)}
+.s-badge{position:absolute;top:14px;left:14px;background:var(--orange);color:var(--white);font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:3px}
+.s-card-body{padding:26px}
+.s-card-title{font-family:'DM Sans',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:8px}
+.s-card-text{font-size:.85rem;line-height:1.65;color:var(--muted);margin-bottom:20px}
+.s-card-foot{display:flex;align-items:center;justify-content:space-between;padding-top:18px;border-top:1px solid var(--border)}
+.s-price{font-family:'DM Sans',sans-serif;font-weight:800;font-size:1.2rem;color:var(--orange)}
+.s-price span{font-size:.72rem;font-weight:400;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif}
+.s-link{width:36px;height:36px;border-radius:50%;background:var(--orange-pale);display:flex;align-items:center;justify-content:center;color:var(--orange);text-decoration:none;font-size:.9rem;transition:background .3s,color .3s}
+.s-link:hover{background:var(--orange);color:var(--white)}
+
+/* EXPERIENCE */
+.experience{padding:120px 64px;background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center}
+.exp-imgs{position:relative;height:580px}
+.exp-main{position:absolute;top:0;left:0;width:78%;height:82%;border-radius:12px;overflow:hidden}
+.exp-main img{width:100%;height:100%;object-fit:cover}
+.exp-sec{position:absolute;bottom:0;right:0;width:52%;height:48%;border-radius:12px;overflow:hidden;border:5px solid var(--white)}
+.exp-sec img{width:100%;height:100%;object-fit:cover}
+.exp-pill{position:absolute;top:50%;left:56%;transform:translate(-50%,-50%);background:var(--orange);color:var(--white);border-radius:50px;padding:16px 22px;text-align:center;border:4px solid var(--white);z-index:3;white-space:nowrap}
+.exp-pill-n{font-family:'DM Sans',sans-serif;font-weight:800;font-size:1.8rem;line-height:1;display:block}
+.exp-pill-l{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;opacity:.85;display:block;margin-top:2px}
+.exp-title{font-family:'DM Sans',sans-serif;font-size:clamp(1.9rem,3vw,3.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin-bottom:20px}
+.exp-title span{color:var(--orange)}
+.exp-body{font-size:.95rem;line-height:1.8;color:var(--muted);margin-bottom:44px}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:44px}
+.perk{padding:20px;border-radius:10px;background:var(--off-white);border:1px solid var(--border);transition:border-color .3s,background .3s}
+.perk:hover{border-color:var(--orange);background:var(--orange-pale)}
+.perk-icon{font-size:1.4rem;margin-bottom:10px;display:block}
+.perk-name{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:4px}
+.perk-desc{font-size:.78rem;color:var(--muted);line-height:1.55}
+
+/* GALLERY */
+.gallery-sec{padding:100px 64px;background:var(--off-white)}
+.gallery-head{text-align:center;margin-bottom:52px}
+.gallery-head-title{font-family:'DM Sans',sans-serif;font-size:clamp(1.8rem,2.8vw,3rem);font-weight:800;letter-spacing:-.02em}
+.gallery-head .stag{justify-content:center;margin-bottom:14px}
+.gallery-mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:260px 200px;gap:14px}
+.g-item{border-radius:10px;overflow:hidden;position:relative;cursor:pointer}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .55s,filter .4s;filter:brightness(.9)}
+.g-item:hover img{transform:scale(1.06);filter:brightness(1)}
+.g-item:nth-child(1){grid-column:span 2}
+.g-item:nth-child(5){grid-column:span 2}
+.g-cap{position:absolute;bottom:0;left:0;right:0;padding:16px 18px;background:linear-gradient(to top,rgba(26,18,8,.6) 0%,transparent 100%);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.g-item:hover .g-cap{opacity:1;transform:translateY(0)}
+
+/* TESTIMONIALS */
+.testimonials{padding:100px 64px;background:var(--white);overflow:hidden}
+.test-head{text-align:center;margin-bottom:56px}
+.test-title{font-family:'DM Sans',sans-serif;font-size:clamp(1.8rem,2.8vw,3rem);font-weight:800;letter-spacing:-.02em}
+.test-head .stag{justify-content:center;margin-bottom:14px}
+.test-scroll{overflow:hidden}
+.test-track{display:flex;gap:22px;width:max-content;animation:testScroll 28s linear infinite}
+.test-track:hover{animation-play-state:paused}
+.t-card{width:360px;flex-shrink:0;padding:34px 30px;border:1.5px solid var(--border);border-radius:12px;background:var(--white);transition:border-color .3s,box-shadow .3s}
+.t-card:hover{border-color:var(--orange);box-shadow:0 12px 40px rgba(242,101,34,.1)}
+.t-stars{color:var(--orange);font-size:1rem;letter-spacing:2px;margin-bottom:16px}
+.t-text{font-size:.88rem;line-height:1.78;color:var(--body);margin-bottom:24px}
+.t-author{display:flex;align-items:center;gap:12px}
+.t-av{width:42px;height:42px;border-radius:50%;background:var(--orange);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.t-name{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.88rem}
+.t-role{font-size:.75rem;color:var(--muted);margin-top:2px}
+@keyframes testScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* PRICING */
+.pricing{padding:100px 64px;background:var(--off-white)}
+.pricing-head{text-align:center;margin-bottom:60px}
+.pricing-head .stag{justify-content:center;margin-bottom:14px}
+.pricing-title{font-family:'DM Sans',sans-serif;font-size:clamp(1.8rem,2.8vw,3rem);font-weight:800;letter-spacing:-.02em}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.p-card{padding:44px 36px;border-radius:14px;border:1.5px solid var(--border);background:var(--white);position:relative;transition:transform .3s,box-shadow .3s}
+.p-card:hover{transform:translateY(-6px);box-shadow:0 24px 56px rgba(26,18,8,.08)}
+.p-card.hot{background:var(--orange);color:var(--white);border-color:var(--orange);transform:translateY(-14px)}
+.p-card.hot:hover{transform:translateY(-20px)}
+.p-hot-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--white);font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 14px;border-radius:20px;white-space:nowrap}
+.p-plan{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--orange);margin-bottom:10px}
+.p-card.hot .p-plan{color:rgba(255,255,255,.7)}
+.p-amount{font-family:'DM Sans',sans-serif;font-size:2.8rem;font-weight:800;line-height:1;margin-bottom:4px}
+.p-period{font-size:.82rem;color:var(--muted);margin-bottom:30px}
+.p-card.hot .p-period{color:rgba(255,255,255,.6)}
+.p-hr{height:1px;background:var(--border);margin-bottom:26px}
+.p-card.hot .p-hr{background:rgba(255,255,255,.2)}
+.p-feats{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:34px}
+.p-feats li{display:flex;align-items:center;gap:10px;font-size:.87rem;color:var(--body)}
+.p-card.hot .p-feats li{color:rgba(255,255,255,.85)}
+.p-feats li::before{content:'✓';width:20px;height:20px;border-radius:4px;background:var(--orange-pale);color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;flex-shrink:0}
+.p-card.hot .p-feats li::before{background:rgba(255,255,255,.2);color:var(--white)}
+.p-btn{display:block;text-align:center;padding:14px;border-radius:6px;border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);transition:background .3s,color .3s,border-color .3s}
+.p-btn:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.p-card.hot .p-btn{background:var(--white);color:var(--orange);border-color:var(--white)}
+.p-card.hot .p-btn:hover{background:rgba(255,255,255,.88)}
+
+/* ══════════════════════ AMENITIES ══════════════════════ */
+.amenities{padding:110px 64px;background:var(--white)}
+.amenities-head{text-align:center;margin-bottom:72px}
+.amenities-head .stag{justify-content:center;margin-bottom:14px}
+.amenities-title{font-family:'DM Sans',sans-serif;font-size:clamp(1.8rem,2.8vw,3rem);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.amenities-sub{font-size:.95rem;color:var(--muted);max-width:500px;margin:0 auto;line-height:1.7}
+
+/* Big feature rows — alternating image + text */
+.am-row{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-bottom:96px}
+.am-row:last-child{margin-bottom:0}
+.am-row.reverse .am-img-side{order:2}
+.am-row.reverse .am-text-side{order:1}
+.am-img-side{position:relative}
+.am-img-main{border-radius:14px;overflow:hidden;height:400px}
+.am-img-main img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.am-img-main:hover img{transform:scale(1.04)}
+.am-img-float{
+  position:absolute;bottom:-28px;right:-28px;
+  width:48%;height:52%;
+  border-radius:12px;overflow:hidden;
+  border:5px solid var(--white);
+  box-shadow:0 16px 48px rgba(26,18,8,.12);
+}
+.am-img-float img{width:100%;height:100%;object-fit:cover}
+.am-row.reverse .am-img-float{right:auto;left:-28px}
+.am-img-badge{
+  position:absolute;top:24px;left:24px;
+  background:var(--orange);color:var(--white);
+  border-radius:8px;padding:12px 18px;
+  font-family:'DM Sans',sans-serif;font-weight:800;
+  display:flex;flex-direction:column;align-items:flex-start;
+  box-shadow:0 8px 24px rgba(242,101,34,.35);
+}
+.am-badge-num{font-size:1.6rem;line-height:1}
+.am-badge-label{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-top:2px}
+.am-row.reverse .am-img-badge{left:auto;right:24px}
+
+.am-text-side{}
+.am-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:16px}
+.am-eyebrow::before{content:'';width:20px;height:2px;background:var(--orange)}
+.am-title{font-family:'DM Sans',sans-serif;font-size:clamp(1.6rem,2.4vw,2.5rem);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin-bottom:18px}
+.am-title span{color:var(--orange)}
+.am-desc{font-size:.93rem;line-height:1.8;color:var(--muted);margin-bottom:32px}
+.am-list{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+.am-list-item{display:flex;align-items:flex-start;gap:14px}
+.am-check{
+  width:28px;height:28px;border-radius:6px;
+  background:var(--orange-pale);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:1px;transition:background .3s;
+}
+.am-list-item:hover .am-check{background:var(--orange)}
+.am-check svg{width:13px;height:13px;stroke:var(--orange);stroke-width:2.5;fill:none;transition:stroke .3s}
+.am-list-item:hover .am-check svg{stroke:var(--white)}
+.am-item-text{}
+.am-item-name{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:2px}
+.am-item-desc{font-size:.8rem;color:var(--muted);line-height:1.5}
+.am-link{display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);text-decoration:none;transition:gap .3s}
+.am-link:hover{gap:14px}
+.am-link-arrow{width:32px;height:32px;border-radius:50%;background:var(--orange-pale);display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:background .3s,color .3s}
+.am-link:hover .am-link-arrow{background:var(--orange);color:var(--white)}
+
+/* Quick-icon amenities strip */
+.am-strip{
+  margin-top:80px;
+  background:var(--off-white);border-radius:16px;
+  padding:56px 64px;
+}
+.am-strip-title{font-family:'DM Sans',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-.01em;text-align:center;margin-bottom:44px}
+.am-strip-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.am-tile{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:28px 16px;border-radius:12px;background:var(--white);
+  border:1.5px solid var(--border);text-align:center;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+  cursor:default;
+}
+.am-tile:hover{border-color:var(--orange);transform:translateY(-5px);box-shadow:0 14px 40px rgba(242,101,34,.12)}
+.am-tile-icon{font-size:1.9rem;line-height:1}
+.am-tile-name{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.8rem;color:var(--ink)}
+.am-tile-detail{font-size:.72rem;color:var(--muted);line-height:1.45}
+
+@media(max-width:1024px){
+  .amenities{padding:80px 28px}
+  .am-row{grid-template-columns:1fr;gap:48px;margin-bottom:72px}
+  .am-row.reverse .am-img-side,.am-row.reverse .am-text-side{order:unset}
+  .am-img-float{width:44%;height:46%;right:-16px;bottom:-16px}
+  .am-row.reverse .am-img-float{left:-16px;right:auto}
+  .am-strip{padding:36px 24px}
+  .am-strip-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:600px){.am-strip-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ══════════════════════ TESTIMONIALS v2 ══════════════════════ */
+.testi{
+  padding:110px 64px;
+  background:var(--ink);
+  overflow:hidden;
+  position:relative;
+}
+/* subtle orange radial glow top-right */
+.testi::before{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(242,101,34,.14) 0%,transparent 65%);
+  pointer-events:none;
+}
+.testi-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:64px;position:relative;z-index:1;
+}
+.testi-head-left .stag{color:var(--orange)}
+.testi-head-left .stag::before{background:var(--orange)}
+.testi-title{
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(2rem,3vw,3.2rem);font-weight:800;
+  letter-spacing:-.02em;color:var(--white);line-height:1.05;
+  margin-top:10px;
+}
+.testi-title span{color:var(--orange)}
+.testi-controls{display:flex;gap:12px;align-items:center}
+.tc-btn{
+  width:48px;height:48px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.15);background:transparent;
+  color:rgba(255,255,255,.6);font-size:1.1rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:border-color .3s,background .3s,color .3s;
+}
+.tc-btn:hover{border-color:var(--orange);background:var(--orange);color:var(--white)}
+.tc-progress{
+  width:56px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;
+}
+.tc-bar{height:100%;background:var(--orange);border-radius:2px;width:0;transition:width .1s linear}
+
+/* carousel viewport */
+.testi-viewport{overflow:hidden;position:relative;z-index:1}
+.testi-track{
+  display:flex;gap:24px;
+  transition:transform .65s cubic-bezier(.77,0,.18,1);
+}
+
+/* individual card */
+.tc{
+  flex-shrink:0;width:400px;
+  background:rgba(255,255,255,.04);
+  border:1.5px solid rgba(255,255,255,.08);
+  border-radius:16px;
+  padding:36px 32px;
+  position:relative;
+  transition:border-color .4s,background .4s,transform .4s;
+  cursor:default;
+}
+.tc:hover{
+  border-color:rgba(242,101,34,.35);
+  background:rgba(242,101,34,.05);
+  transform:translateY(-5px);
+}
+
+/* big quote mark */
+.tc-quote{
+  font-family:'DM Sans',sans-serif;font-weight:800;
+  font-size:5rem;line-height:.7;
+  color:var(--orange);opacity:.35;
+  margin-bottom:16px;
+  display:block;
+  user-select:none;
+}
+.tc-text{
+  font-size:.93rem;line-height:1.78;
+  color:rgba(255,255,255,.62);
+  margin-bottom:28px;
+  font-weight:300;
+}
+
+/* star row */
+.tc-stars{
+  display:flex;gap:3px;margin-bottom:24px;
+}
+.tc-star{
+  width:16px;height:16px;
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  background:var(--orange);
+}
+
+/* author row */
+.tc-author{display:flex;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.07);padding-top:24px}
+
+/* circular face photo */
+.tc-face{
+  width:56px;height:56px;border-radius:50%;
+  overflow:hidden;flex-shrink:0;
+  border:2.5px solid var(--orange);
+  box-shadow:0 0 0 4px rgba(242,101,34,.18);
+  transition:box-shadow .3s;
+}
+.tc:hover .tc-face{box-shadow:0 0 0 6px rgba(242,101,34,.28)}
+.tc-face img{width:100%;height:100%;object-fit:cover;object-position:top center}
+
+.tc-info{}
+.tc-name{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.92rem;color:var(--white)}
+.tc-role{font-size:.75rem;color:rgba(255,255,255,.4);margin-top:3px}
+.tc-company{
+  font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--orange);font-weight:600;margin-top:5px;
+}
+
+/* dot indicators */
+.testi-dots{
+  display:flex;gap:8px;align-items:center;justify-content:center;
+  margin-top:44px;position:relative;z-index:1;
+}
+.tdi{
+  width:7px;height:7px;border-radius:4px;
+  background:rgba(255,255,255,.2);cursor:pointer;
+  transition:width .4s,background .4s;
+}
+.tdi.on{width:28px;background:var(--orange)}
+
+/* Row 2 — second track scrolls opposite direction */
+.testi-row2{margin-top:20px}
+.testi-track2{
+  display:flex;gap:24px;
+  transition:transform .65s cubic-bezier(.77,0,.18,1);
+}
+.tc.sm{width:340px;padding:28px 26px}
+.tc.sm .tc-quote{font-size:3.5rem;margin-bottom:10px}
+.tc.sm .tc-text{font-size:.85rem;margin-bottom:20px}
+.tc.sm .tc-face{width:46px;height:46px}
+
+@media(max-width:1024px){
+  .testi{padding:80px 28px}
+  .testi-head{flex-direction:column;align-items:flex-start;gap:24px;margin-bottom:44px}
+  .tc{width:320px;padding:28px 24px}
+  .tc.sm{width:280px}
+}
+@media(max-width:600px){
+  .testi{padding:60px 20px}
+  .tc{width:280px;padding:24px 20px}
+  .tc.sm{width:240px}
+  .testi-title{font-size:1.6rem}
+  .tc-quote{font-size:3.5rem}
+}
+
+/* ══════════════════════════════════════════
+   DEEP PARALLAX  —  3 layers
+   .layer-back  → slowest  (background photo)
+   .layer-mid   → medium   (floating shapes)
+   .layer-front → foreground (text + CTA)
+══════════════════════════════════════════ */
+.pxs{position:relative;height:100vh;min-height:600px;overflow:hidden;display:flex;align-items:center;justify-content:center;transform:translateZ(0);will-change:transform}
+
+/* Layer 1 — background photo (extends for parallax travel) */
+.layer-back{position:absolute;inset:-40% 0;z-index:0;will-change:transform}
+.layer-back img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
+.layer-back::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,8,4,.75) 0%,rgba(10,8,4,.36) 35%,rgba(10,8,4,.36) 65%,rgba(10,8,4,.85) 100%),radial-gradient(ellipse 70% 55% at 50% 50%,rgba(242,101,34,.24) 0%,transparent 65%)}
+
+/* Layer 2 — floating mid shapes */
+.layer-mid{position:absolute;inset:0;z-index:1;pointer-events:none;will-change:transform}
+.pxs-shape{position:absolute;border-radius:50%;opacity:.16;background:var(--orange);animation:floatShape var(--fd,6s) ease-in-out infinite alternate;will-change:transform}
+@keyframes floatShape{from{transform:translateY(0) rotate(0deg) scale(1)}to{transform:translateY(-28px) rotate(12deg) scale(1.06)}}
+.pxs-ring{position:absolute;border-radius:50%;border:1px solid rgba(242,101,34,.18);animation:rotateRing var(--rr,20s) linear infinite;will-change:transform}
+@keyframes rotateRing{to{transform:rotate(360deg)}}
+.pxs-line{position:absolute;left:0;right:0;height:1px;background:linear-gradient(to right,transparent 0%,rgba(242,101,34,.5) 25%,rgba(242,101,34,.8) 50%,rgba(242,101,34,.5) 75%,transparent 100%);animation:scanLine 9s ease-in-out infinite alternate}
+@keyframes scanLine{from{opacity:.35;transform:scaleX(.5) translateX(-10%)}to{opacity:.85;transform:scaleX(1) translateX(10%)}}
+.pxs-icon{position:absolute;opacity:.1;animation:floatIcon var(--fi,7s) ease-in-out infinite alternate;will-change:transform;filter:brightness(10)}
+@keyframes floatIcon{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-18px) rotate(4deg)}}
+.pxs-dot-grid{position:absolute;width:180px;height:180px;opacity:.08;background-image:radial-gradient(circle,rgba(242,101,34,.9) 1px,transparent 1px);background-size:18px 18px;animation:floatShape 9s ease-in-out infinite alternate}
+
+/* Layer 3 — foreground content */
+.layer-front{position:relative;z-index:2;text-align:center;padding:0 40px;max-width:880px;will-change:transform}
+
+/* Text reveal states — activated by .pxs-active on parent */
+.pxs-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:#f26522;font-weight:700;margin-bottom:24px;opacity:0;transform:translateY(22px);transition:opacity .9s .05s,transform .9s .05s}
+.pxs-eyebrow::before,.pxs-eyebrow::after{content:'';display:block;width:30px;height:1.5px;background:#f26522}
+.pxs.pxs-active .pxs-eyebrow{opacity:1;transform:translateY(0)}
+
+.pxs-h1{font-family:'DM Sans',sans-serif;font-size:clamp(3rem,8vw,7.8rem);font-weight:800;line-height:.88;letter-spacing:-.04em;color:#fff;margin-bottom:26px;opacity:0;transform:translateY(36px);transition:opacity 1s .2s,transform 1s .2s}
+.pxs-h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px #f26522}
+.pxs.pxs-active .pxs-h1{opacity:1;transform:translateY(0)}
+
+.pxs-sub{font-size:clamp(.88rem,1.8vw,1.12rem);line-height:1.78;font-weight:300;color:rgba(255,255,255,.58);max-width:560px;margin:0 auto 44px;opacity:0;transform:translateY(22px);transition:opacity .9s .38s,transform .9s .38s}
+.pxs.pxs-active .pxs-sub{opacity:1;transform:translateY(0)}
+
+/* CTA button with shimmer */
+.pxs-cta{display:inline-flex;align-items:center;gap:10px;background:#f26522;color:#fff;text-decoration:none;padding:18px 48px;border-radius:4px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.07em;text-transform:uppercase;box-shadow:0 8px 40px rgba(242,101,34,.45);opacity:0;transform:translateY(20px);transition:opacity .9s .52s,transform .9s .52s,background .3s,box-shadow .3s,gap .3s;position:relative;overflow:hidden}
+.pxs.pxs-active .pxs-cta{opacity:1;transform:translateY(0)}
+.pxs-cta::before{content:'';position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);transition:left .55s}
+.pxs-cta:hover::before{left:130%}
+.pxs-cta:hover{background:#ff8c4b;box-shadow:0 14px 52px rgba(242,101,34,.6);gap:16px}
+.pxs-cta-arrow{display:inline-block;transition:transform .3s}
+.pxs-cta:hover .pxs-cta-arrow{transform:translateX(5px)}
+
+/* Trust chips */
+.pxs-chips{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:40px;opacity:0;transform:translateY(14px);transition:opacity .9s .66s,transform .9s .66s}
+.pxs.pxs-active .pxs-chips{opacity:1;transform:translateY(0)}
+.pxs-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);padding:8px 18px;border-radius:50px;color:rgba(255,255,255,.72);font-size:.74rem;font-weight:500;white-space:nowrap}
+.pxs-cdot{width:7px;height:7px;border-radius:50%;background:#f26522;flex-shrink:0;animation:cdotPulse 2s ease-in-out infinite}
+@keyframes cdotPulse{0%,100%{box-shadow:0 0 0 2px rgba(242,101,34,.3)}50%{box-shadow:0 0 0 6px rgba(242,101,34,.08)}}
+
+/* Scroll mouse cue */
+.pxs-cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transition:opacity .9s .85s;cursor:pointer}
+.pxs.pxs-active .pxs-cue{opacity:.5}
+.pxs-cue:hover{opacity:1!important}
+.pxs-mouse{width:22px;height:34px;border:1.5px solid rgba(255,255,255,.4);border-radius:11px;display:flex;justify-content:center;padding-top:6px}
+.pxs-wheel{width:3px;height:6px;background:#f26522;border-radius:2px;animation:wheelAnim 1.8s ease-in-out infinite}
+@keyframes wheelAnim{0%{opacity:1;transform:translateY(0)}70%{opacity:0;transform:translateY(8px)}100%{opacity:0;transform:translateY(0)}}
+.pxs-cue-lbl{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.38)}
+
+/* Responsive */
+@media(max-width:1024px){
+  .pxs{height:90vh;min-height:560px}
+  .pxs-ring{display:none}
+  .pxs-h1{font-size:clamp(2.4rem,8vw,4rem)}
+}
+@media(max-width:600px){
+  .pxs{height:85vh;min-height:500px}
+  .layer-front{padding:0 20px}
+  .pxs-h1{font-size:clamp(2rem,11vw,3rem);line-height:.95}
+  .pxs-h1 em{-webkit-text-stroke-width:1.5px}
+  .pxs-sub{font-size:.85rem;margin-bottom:32px}
+  .pxs-cta{padding:15px 32px;font-size:.82rem}
+  .pxs-shape,.pxs-dot-grid{display:none}
+  .pxs-chips{gap:8px;margin-top:24px}
+  .pxs-chip{font-size:.68rem;padding:6px 12px}
+}
+
+/* CTA */
+.cta{padding:100px 64px;background:var(--ink);display:grid;grid-template-columns:1fr auto;align-items:center;gap:60px;position:relative;overflow:hidden}
+.cta::before{content:'NEXUS';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'DM Sans',sans-serif;font-weight:800;font-size:20vw;color:rgba(255,255,255,.025);letter-spacing:-.05em;white-space:nowrap;pointer-events:none;line-height:1}
+.cta-circle{position:absolute;right:-80px;top:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(242,101,34,.18) 0%,transparent 70%);pointer-events:none}
+.cta-label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:16px}
+.cta-title{font-family:'DM Sans',sans-serif;font-size:clamp(2.2rem,4vw,4.2rem);font-weight:800;letter-spacing:-.03em;color:var(--white);line-height:1.02}
+.cta-sub{font-size:.95rem;color:rgba(255,255,255,.45);margin-top:14px}
+.cta-right{display:flex;flex-direction:column;gap:12px;z-index:1}
+.btn-orange-lg{background:var(--orange);color:var(--white);padding:18px 44px;border-radius:6px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;text-align:center;white-space:nowrap;transition:background .3s,box-shadow .3s;box-shadow:0 4px 24px rgba(242,101,34,.4)}
+.btn-orange-lg:hover{background:var(--orange-lt);box-shadow:0 8px 36px rgba(242,101,34,.5)}
+.cta-note{font-size:.72rem;color:rgba(255,255,255,.3);text-align:center}
+
+/* FOOTER */
+footer{background:#0f0b06;padding:76px 64px 36px}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:36px}
+.foot-logo{font-family:'DM Sans',sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:-.02em;color:var(--white);margin-bottom:14px;display:block}
+.foot-logo span{color:var(--orange)}
+.foot-tag{font-size:.88rem;line-height:1.7;color:rgba(255,255,255,.35);font-weight:300;max-width:250px}
+.foot-social{display:flex;gap:10px;margin-top:26px}
+.soc{width:36px;height:36px;border-radius:6px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:.78rem;text-decoration:none;transition:border-color .3s,color .3s,background .3s}
+.soc:hover{border-color:var(--orange);color:var(--orange);background:rgba(242,101,34,.1)}
+.foot-col-title{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--white);margin-bottom:22px}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:11px}
+.foot-links a{font-size:.86rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .3s;font-weight:300}
+.foot-links a:hover{color:rgba(255,255,255,.8)}
+.foot-bottom{display:flex;align-items:center;justify-content:space-between}
+.foot-copy{font-size:.76rem;color:rgba(255,255,255,.2)}
+.foot-legal{display:flex;gap:26px}
+.foot-legal a{font-size:.76rem;color:rgba(255,255,255,.2);text-decoration:none;transition:color .3s}
+.foot-legal a:hover{color:rgba(255,255,255,.5)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .8s ease,transform .8s ease}
+.reveal.from-left{transform:translateX(-48px)}
+.reveal.from-right{transform:translateX(48px)}
+.reveal.visible{opacity:1;transform:none!important}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+
+/* ══════════ PARALLAX BANNER ══════════ */
+.parallax-banner{position:relative;height:92vh;min-height: 580px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.parallax-bg{position:absolute;inset:-20% 0;will-change:transform;z-index:0}
+.parallax-bg img{width:100%;height:150vh;object-fit:cover;object-position:center;display:block}
+.parallax-veil{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(26,18,8,.55) 0%,rgba(26,18,8,.22) 40%,rgba(26,18,8,.22) 60%,rgba(26,18,8,.68) 100%),radial-gradient(ellipse 80% 60% at 50% 50%,rgba(242,101,34,.2) 0%,transparent 70%)}
+.parallax-veil::after{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");opacity:.5;pointer-events:none}
+
+.parallax-inner{position:relative;z-index:2;text-align:center;padding:0 40px;max-width:980px}
+.parallax-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:32px;opacity:0;transform:translateY(20px);transition:opacity .9s .1s,transform .9s .1s}
+.parallax-eyebrow::before,.parallax-eyebrow::after{content:'';display:block;width:36px;height:1.5px;background:var(--orange)}
+.parallax-banner.in-view .parallax-eyebrow{opacity:1;transform:translateY(0)}
+.parallax-headline{font-family:'DM Sans',sans-serif;font-size:clamp(2.8rem,7vw,7.2rem);font-weight:800;line-height:.9;letter-spacing:-.04em;color:var(--white);margin-bottom:28px;opacity:0;transform:translateY(32px);transition:opacity 1s .25s,transform 1s .25s}
+.parallax-banner.in-view .parallax-headline{opacity:1;transform:translateY(0)}
+.parallax-headline em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--orange)}
+.parallax-sub{font-size:1.05rem;line-height:1.75;font-weight:300;color:rgba(255,255,255,.58);max-width:560px;margin:0 auto 44px;opacity:0;transform:translateY(20px);transition:opacity .9s .4s,transform .9s .4s}
+.parallax-banner.in-view .parallax-sub{opacity:1;transform:translateY(0)}
+.parallax-actions{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;opacity:0;transform:translateY(16px);transition:opacity .9s .55s,transform .9s .55s}
+.parallax-banner.in-view .parallax-actions{opacity:1;transform:translateY(0)}
+
+/* chips */
+.parallax-chips{position:absolute;z-index:3;bottom:52px;left:50%;transform:translateX(-50%);display:flex;gap:12px;flex-wrap:wrap;justify-content:center;opacity:0;transition:opacity .9s .7s}
+.parallax-banner.in-view .parallax-chips{opacity:1}
+.p-chip{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);padding:10px 20px;border-radius:50px;color:var(--white);font-size:.8rem;font-weight:500;white-space:nowrap;transition:background .3s,border-color .3s;cursor:default}
+.p-chip:hover{background:rgba(242,101,34,.25);border-color:rgba(242,101,34,.5)}
+.p-chip-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex-shrink:0;box-shadow:0 0 0 3px rgba(242,101,34,.3);animation:chipPulse 2s ease-in-out infinite}
+@keyframes chipPulse{0%,100%{box-shadow:0 0 0 3px rgba(242,101,34,.3)}50%{box-shadow:0 0 0 7px rgba(242,101,34,.08)}}
+
+/* scroll cue */
+.parallax-cue{position:absolute;bottom:28px;right:56px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.5;transition:opacity .3s}
+.parallax-cue:hover{opacity:1}
+.cue-line{width:1px;height:52px;background:linear-gradient(to bottom,transparent,var(--white));animation:cueAnim 2s ease-in-out infinite}
+.cue-txt{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--white);writing-mode:vertical-rl;margin-top:4px}
+@keyframes cueAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* left card */
+.px-card-l{position:absolute;top:50%;left:60px;transform:translateY(-50%) translateX(-28px);z-index:3;background:rgba(255,255,255,.1);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:24px 28px;min-width:196px;opacity:0;transition:opacity .9s .6s,transform .9s .6s}
+.parallax-banner.in-view .px-card-l{opacity:1;transform:translateY(-50%) translateX(0)}
+.px-tag{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:8px}
+.px-val{font-family:'DM SSans',sans-serif;font-weight:800;font-size:2rem;color:var(--white);line-height:1}
+.px-sub{font-size:.7rem;color:rgba(255,255,255,.45);margin-top:3px}
+.px-bar{height:3px;background:rgba(255,255,255,.12);border-radius:2px;margin-top:16px;overflow:hidden}
+.px-fill{height:100%;background:var(--orange);border-radius:2px;width:0;transition:width 1.5s 1.1s ease}
+.parallax-banner.in-view .px-fill{width:92%}
+
+/* right card */
+.px-card-r{position:absolute;top:50%;right:60px;transform:translateY(-50%) translateX(28px);z-index:3;background:var(--orange);border-radius:14px;padding:24px 28px;min-width:186px;opacity:0;transition:opacity .9s .65s,transform .9s .65s;box-shadow:0 16px 48px rgba(242,101,34,.4)}
+.parallax-banner.in-view .px-card-r{opacity:1;transform:translateY(-50%) translateX(0)}
+.px-r-tag{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);font-weight:700;margin-bottom:8px}
+.px-r-val{font-family:'DM Sans',sans-serif;font-weight:800;font-size:1.9rem;color:var(--white);line-height:1}
+.px-r-sub{font-size:.7rem;color:rgba(255,255,255,.7);margin-top:3px}
+.px-avatars{display:flex;margin-top:16px}
+.px-av{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.3);border:2.5px solid var(--orange);margin-left:-9px;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;color:var(--white)}
+.px-av:first-child{margin-left:0}
+.px-r-more{font-size:.7rem;color:rgba(255,255,255,.75);margin-top:8px}
+
+/* btn variant */
+.btn-outline-orange{border:1.5px solid rgba(255,255,255,.35);color:var(--white);padding:15px 36px;border-radius:4px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:border-color .3s,background .3s;background:transparent}
+.btn-outline-orange:hover{border-color:var(--orange);background:rgba(242,101,34,.15)}
+
+@media(max-width:1024px){
+  .px-card-l,.px-card-r,.parallax-cue{display:none}
+  .parallax-headline{font-size:clamp(2.2rem,8vw,4.5rem)}
+  .parallax-sub{font-size:.9rem}
+  .parallax-chips{bottom:32px;padding:0 20px}
+}
+@media(max-width:600px){
+  .parallax-banner{height:80vh;min-height:460px}
+  .parallax-inner{padding:0 20px}
+  .parallax-headline{font-size:clamp(1.9rem,11vw,3rem)}
+  .parallax-sub{font-size:.82rem;margin-bottom:28px}
+  .p-chip{font-size:.7rem;padding:8px 14px}
+  .parallax-chips{bottom:20px;gap:8px}
+}
+
+/* ── HAMBURGER BUTTON (hidden on desktop) ── */
+.nav-hamburger{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;cursor:pointer;padding:4px;z-index:1100;
+}
+.nav-hamburger span{
+  display:block;width:24px;height:2px;
+  background:var(--white);border-radius:2px;
+  transition:transform .35s,opacity .35s,background .3s;
+}
+nav.scrolled .nav-hamburger span{background:var(--ink)}
+.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Mobile drawer */
+.nav-drawer{
+  position:fixed;inset:0;
+  background:var(--white);
+  z-index:1050;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  transform:translateX(100%);
+  transition:transform .45s cubic-bezier(.77,0,.18,1);
+}
+.nav-drawer.open{transform:translateX(0)}
+.nav-drawer a{
+  font-family:'DM Sans',sans-serif;font-weight:800;
+  font-size:2rem;letter-spacing:-.02em;
+  color:var(--ink);text-decoration:none;
+  padding:10px 0;border-bottom:1px solid var(--border);
+  width:80%;text-align:center;
+  transition:color .3s;
+}
+.nav-drawer a:hover{color:var(--orange)}
+.nav-drawer a.drawer-cta{
+  margin-top:20px;background:var(--orange);color:var(--white)!important;
+  border-radius:6px;padding:16px 32px;border:none;font-size:1rem;
+}
+.nav-drawer-close{
+  position:absolute;top:24px;right:28px;
+  background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--muted);
+}
+
+/* ── TABLET (≤ 1024px) ── */
+@media(max-width:1024px){
+  /* nav */
+  nav,nav.scrolled{padding:18px 28px}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+
+  /* hero */
+  .hero{min-height:100svh}
+  .hero-content{padding:0 28px 100px;max-width:100%}
+  .hero-title{font-size:clamp(2.4rem,8vw,4rem)}
+  .hero-desc{font-size:.9rem;max-width:100%}
+  .hero-actions{flex-wrap:wrap;gap:14px}
+  .hero-stats{
+    position:relative;right:auto;bottom:auto;
+    display:grid;grid-template-columns:repeat(3,1fr);
+    margin:0 28px 40px;border-radius:8px;overflow:hidden;
+    opacity:1;animation:none;
+  }
+  .hstat{padding:16px 10px}
+  .hstat-n{font-size:1.4rem}
+  .slide-thumbs{display:none}
+  .slide-dots{left:28px;bottom:28px}
+
+  /* about */
+  .about{grid-template-columns:1fr;padding:72px 28px;gap:44px}
+  .about-imgs{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px}
+  .about-imgs .a-img:first-child{grid-row:span 2}
+
+  /* spaces */
+  .spaces{padding:72px 28px}
+  .spaces-head{flex-direction:column;gap:12px;align-items:flex-start;margin-bottom:40px}
+  .spaces-sub{max-width:100%}
+  .spaces-grid{grid-template-columns:1fr}
+
+  /* experience */
+  .experience{grid-template-columns:1fr;padding:72px 28px;gap:44px}
+  .exp-imgs{height:380px}
+  .exp-main{width:82%;height:85%}
+  .exp-sec{width:50%;height:46%}
+  .perks{grid-template-columns:1fr 1fr}
+
+  /* amenities */
+  .amenities{padding:72px 28px}
+  .amenities-head{margin-bottom:52px}
+  .am-row{grid-template-columns:1fr;gap:44px;margin-bottom:72px}
+  .am-row.reverse .am-img-side,.am-row.reverse .am-text-side{order:unset}
+  .am-img-main{height:300px}
+  .am-img-float{width:42%;height:44%;right:-14px;bottom:-14px;border-width:3px}
+  .am-row.reverse .am-img-float{left:-14px;right:auto}
+  .am-strip{padding:36px 24px;border-radius:12px}
+  .am-strip-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+
+  /* gallery */
+  .gallery-sec{padding:72px 28px}
+  .gallery-mosaic{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:repeat(3,200px);
+    gap:10px;
+  }
+  .g-item:nth-child(1),.g-item:nth-child(5){grid-column:span 1}
+  .g-cap{opacity:1;transform:none}
+
+  /* testimonials */
+  .testimonials{padding:72px 28px}
+  .t-card{width:300px;padding:26px 22px}
+
+  /* pricing */
+  .pricing{padding:72px 28px}
+  .pricing-grid{grid-template-columns:1fr;gap:18px}
+  .p-card.hot{transform:none}
+  .p-card.hot:hover{transform:translateY(-6px)}
+
+  /* cta */
+  .cta{grid-template-columns:1fr;padding:72px 28px;gap:32px;text-align:center}
+  .cta-right{align-items:center}
+  .btn-orange-lg{width:100%;max-width:320px}
+
+  /* footer */
+  footer{padding:56px 28px 28px}
+  .foot-top{grid-template-columns:1fr 1fr;gap:32px;padding-bottom:40px;margin-bottom:28px}
+  .foot-bottom{flex-direction:column;gap:10px;text-align:center}
+  .foot-legal{flex-wrap:wrap;justify-content:center;gap:16px}
+}
+
+/* ── MOBILE (≤ 600px) ── */
+@media(max-width:600px){
+  /* hero */
+  .hero-content{padding:0 20px 80px}
+  .hero-title{font-size:clamp(2rem,10vw,2.8rem);line-height:1}
+  .hero-desc{font-size:.85rem}
+  .hero-actions{flex-direction:column;align-items:flex-start;gap:12px}
+  .btn-orange,.btn-outline-w{width:100%;text-align:center;padding:14px 24px}
+  .hero-stats{margin:0 20px 32px;gap:0}
+  .hstat{padding:14px 8px}
+  .hstat-n{font-size:1.2rem}
+  .hstat-l{font-size:.58rem}
+  .slide-dots{left:20px;bottom:20px}
+
+  /* marquee */
+  .m-item{font-size:.68rem;padding:0 14px}
+
+  /* about */
+  .about{padding:60px 20px;gap:36px}
+  .about-title{font-size:1.7rem}
+  .about-imgs{grid-template-columns:1fr;grid-template-rows:200px 150px 150px}
+  .about-imgs .a-img:first-child{grid-row:span 1}
+  .feat-item{font-size:.82rem}
+  .feat-icon{width:36px;height:36px;font-size:.95rem}
+
+  /* spaces */
+  .spaces{padding:60px 20px}
+  .spaces-title{font-size:1.6rem}
+  .s-card-img{height:190px}
+
+  /* experience */
+  .experience{padding:60px 20px;gap:36px}
+  .exp-imgs{height:300px}
+  .exp-main{width:85%;height:80%}
+  .exp-sec{width:55%;height:45%;border-width:3px}
+  .exp-pill{padding:12px 16px}
+  .exp-pill-n{font-size:1.4rem}
+  .exp-title{font-size:1.6rem}
+  .perks{grid-template-columns:1fr;gap:12px}
+
+  /* amenities */
+  .amenities{padding:60px 20px}
+  .amenities-title{font-size:1.6rem}
+  .amenities-sub{font-size:.85rem}
+  .am-row{gap:36px;margin-bottom:56px}
+  .am-img-main{height:240px}
+  .am-img-float{width:46%;height:40%;right:-10px;bottom:-10px;border-width:3px}
+  .am-row.reverse .am-img-float{left:-10px;right:auto}
+  .am-img-badge{padding:10px 14px}
+  .am-badge-num{font-size:1.3rem}
+  .am-title{font-size:1.4rem}
+  .am-desc{font-size:.85rem}
+  .am-item-name{font-size:.84rem}
+  .am-item-desc{font-size:.74rem}
+  .am-strip{padding:28px 16px}
+  .am-strip-title{font-size:1rem;margin-bottom:28px}
+  .am-strip-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .am-tile{padding:20px 10px;gap:8px}
+  .am-tile-icon{font-size:1.5rem}
+  .am-tile-name{font-size:.72rem}
+  .am-tile-detail{font-size:.66rem}
+
+  /* gallery */
+  .gallery-sec{padding:60px 20px}
+  .gallery-mosaic{
+    grid-template-columns:1fr;
+    grid-template-rows:auto;
+    gap:10px;
+  }
+  .g-item{height:200px}
+  .g-item:nth-child(n){grid-column:auto}
+  .g-cap{opacity:1;transform:none;font-size:.7rem}
+
+  /* testimonials */
+  .testimonials{padding:60px 20px}
+  .test-title{font-size:1.5rem}
+  .t-card{width:280px;padding:22px 18px}
+  .t-text{font-size:.82rem}
+
+  /* pricing */
+  .pricing{padding:60px 20px}
+  .pricing-title{font-size:1.6rem}
+  .p-card{padding:32px 24px}
+  .p-amount{font-size:2.2rem}
+
+  /* cta */
+  .cta{padding:60px 20px}
+  .cta-title{font-size:2rem}
+  .cta-sub{font-size:.85rem}
+
+  /* footer */
+  footer{padding:48px 20px 24px}
+  .foot-top{grid-template-columns:1fr;gap:28px;padding-bottom:32px}
+  .foot-logo{font-size:1.4rem}
+  .foot-tag{font-size:.82rem;max-width:100%}
+  .foot-col-title{font-size:.7rem}
+  .foot-links a{font-size:.82rem}
+  .foot-copy{font-size:.7rem}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curR"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">RRC <span>Co-Working Space</span></a>
+  <ul class="nav-links">
+    <li><a href="#spaces">Spaces</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Book a Tour</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="nav-drawer" id="drawer">
+  <button class="nav-drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
+  <a href="#spaces" class="drawer-link">Spaces</a>
+  <a href="#experience" class="drawer-link">Experience</a>
+  <a href="#amenities" class="drawer-link">Amenities</a>
+  <a href="#gallery" class="drawer-link">Gallery</a>
+  <a href="#pricing" class="drawer-link">Pricing</a>
+  <a href="#contact" class="drawer-cta">Book a Tour</a>
+</div>
+
+<!-- HERO SLIDER
+<section class="hero" id="home">
+  <div class="hero-slides">
+    <div class="slide active">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&auto=format&fit=crop&q=85" alt="Open floor coworking"/>
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&auto=format&fit=crop&q=85" alt="Team collaboration"/>
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1600&auto=format&fit=crop&q=85" alt="Lounge and café"/>
+      <div class="slide-overlay"></div>
+    </div>
+  </div>
+
+  <!-- Side thumbnails -->
+  <!-- <div class="slide-thumbs">
+    <div class="thumb active" data-i="0"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&auto=format&fit=crop&q=60" alt=""/></div>
+    <div class="thumb" data-i="1"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=200&auto=format&fit=crop&q=60" alt=""/></div>
+    <div class="thumb" data-i="2"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=200&auto=format&fit=crop&q=60" alt=""/></div>
+  </div> -->
+
+  <!-- Hero text -->
+  <!-- <div class="hero-content">
+    <div class="hero-label">CO-Working Space in Thanjavur</div>
+    <h1 class="hero-title">Where Bold<br><em>Ideas</em> Find<br>Their Space</h1>
+    <p class="hero-desc">Premium coworking crafted for founders, creators and remote teams who refuse to settle for ordinary.</p>
+    <div class="hero-actions">
+      <a href="#spaces" class="btn-orange">Explore Spaces</a>
+      <a href="#experience" class="btn-outline-w">Our Story →</a>
+    </div>
+  </div> -->
+
+  <!-- Dots -->
+  <!-- <div class="slide-dots">
+    <div class="dot active" data-i="0"></div>
+    <div class="dot" data-i="1"></div>
+    <div class="dot" data-i="2"></div>
+  </div> -->
+
+  <!-- Stats -->
+  <!-- <div class="hero-stats">
+    <div class="hstat"><span class="hstat-n" id="s1">0+</span><span class="hstat-l">Members</span></div>
+    <div class="hstat"><span class="hstat-n" id="s2">0</span><span class="hstat-l">Locations</span></div>
+    <div class="hstat"><span class="hstat-n" id="s3">0%</span><span class="hstat-l">Satisfaction</span></div>
+  </div> -->
+<!-- </section> -->
+<!-- ══════════ VIDEO HERO ══════════ -->
+<section class="hero" id="home">
+ 
+  <!-- Single background video — coworking office space -->
+  <div class="hero-video-wrap" id="heroVideoWrap">
+    <video
+      id="heroVideo"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&auto=format&fit=crop&q=85"
+    >
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-people-working-in-an-office-4872-large.mp4" type="video/mp4"/>
+    </video>
+  </div>
+ 
+  <!-- Dark + orange gradient veil -->
+  <div class="hero-veil"></div>
+ 
+  <!-- Centre content — all items aligned centre -->
+  <div class="hero-content">
+    <div class="hero-label">Chennai · Coimbatore · Bangalore</div>
+ 
+    <h1 class="hero-title">
+      Where Bold<br>
+      <em>Ideas</em> Find<br>
+      <span class="outline">Their Space</span>
+    </h1>
+ 
+    <p class="hero-desc">
+      Premium coworking crafted for founders, creators and remote teams
+      who refuse to settle for ordinary.
+    </p>
+ 
+    <div class="hero-actions">
+      <a href="#spaces" class="btn-orange">Explore Spaces</a>
+      <a href="#experience" class="btn-outline-w">Watch Tour →</a>
+    </div>
+  </div>
+ 
+  <!-- Scroll cue -->
+  <div class="hero-cue" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+    <div class="hcue-mouse"><div class="hcue-wheel"></div></div>
+    <span class="hcue-lbl">Scroll</span>
+  </div>
+ 
+  <!-- Mute / Unmute toggle -->
+  <button class="hero-mute-btn" id="heroMuteBtn" aria-label="Toggle mute" title="Toggle sound">
+    🔇
+  </button>
+ 
+  <!-- Stats bar at bottom -->
+  <div class="hero-stats">
+    <div class="hstat">
+      <span class="hstat-n" id="s1">0+</span>
+      <span class="hstat-l">Members</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-n" id="s2">0</span>
+      <span class="hstat-l">Locations</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-n" id="s3">0%</span>
+      <span class="hstat-l">Satisfaction</span>
+    </div>
+  </div>
+ 
+</section>
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="m-item">Hot Desks<span class="m-dot"></span></span><span class="m-item">Private Offices<span class="m-dot"></span></span><span class="m-item">Meeting Rooms<span class="m-dot"></span></span><span class="m-item">Event Spaces<span class="m-dot"></span></span><span class="m-item">24/7 Access<span class="m-dot"></span></span><span class="m-item">10 Gbps WiFi<span class="m-dot"></span></span><span class="m-item">Rooftop Lounge<span class="m-dot"></span></span><span class="m-item">Podcast Studio<span class="m-dot"></span></span><span class="m-item">Hot Desks<span class="m-dot"></span></span><span class="m-item">Private Offices<span class="m-dot"></span></span><span class="m-item">Meeting Rooms<span class="m-dot"></span></span><span class="m-item">Event Spaces<span class="m-dot"></span></span><span class="m-item">24/7 Access<span class="m-dot"></span></span><span class="m-item">10 Gbps WiFi<span class="m-dot"></span></span><span class="m-item">Rooftop Lounge<span class="m-dot"></span></span><span class="m-item">Podcast Studio<span class="m-dot"></span></span>
+  </div>
+</div>
+
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <div class="stag reveal">About RRC Co-Working Space</div>
+    <h2 class="about-title reveal d1">More than a workspace,<br>it's your <span>community</span></h2>
+    <p class="about-text reveal d2">We believe outstanding work happens when inspired people share inspired spaces. Every detail of RRC Co-Working Space — the acoustics, the light, the coffee — is curated to help you do the best work of your life.</p>
+    <div class="feat-list reveal d3">
+      <div class="feat-item"><div class="feat-icon">🌐</div>Global network of 50+ partner spaces worldwide</div>
+      <div class="feat-item"><div class="feat-icon">⚡</div>10 Gbps symmetric fibre, zero-downtime guarantee</div>
+      <div class="feat-item"><div class="feat-icon">🎯</div>Dedicated success manager for every member</div>
+      <div class="feat-item"><div class="feat-icon">🤝</div>Weekly events, workshops &amp; founder talks</div>
+    </div>
+  </div>
+  <div class="about-imgs reveal from-right">
+    <div class="a-img"><img src="https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?w=900&auto=format&fit=crop&q=80" alt="Hall"/><div class="a-shine"></div></div>
+    <div class="a-img"><img src="https://images.unsplash.com/photo-1600508774634-4e11d34730e2?w=600&auto=format&fit=crop&q=80" alt="Desk area"/><div class="a-shine"></div></div>
+    <div class="a-img"><img src="https://images.unsplash.com/photo-1497366412874-3415097a27e7?w=600&auto=format&fit=crop&q=80" alt="Board room"/><div class="a-shine"></div></div>
+  </div>
+</section>
+<!-- PARALLAX BANNER -->
+<div class="parallax-banner" id="parallaxBanner">
+
+  <!-- The image — moves slower than scroll via JS -->
+  <div class="parallax-bg" id="parallaxBg">
+    <img
+      src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=2000&auto=format&fit=crop&q=90"
+      alt="Nexus coworking night view"
+    />
+  </div>
+  <div class="parallax-veil"></div>
+
+  <!-- Floating left card -->
+  <div class="px-card-l">
+    <div class="px-tag">Occupancy Rate</div>
+    <div class="px-val">92%</div>
+    <div class="px-sub">Desks filled this month</div>
+    <div class="px-bar"><div class="px-fill"></div></div>
+  </div>
+
+  <!-- Floating right card -->
+  <div class="px-card-r">
+    <div class="px-r-tag">Members Online</div>
+    <div class="px-r-val">240+</div>
+    <div class="px-r-sub">Right now at RRC Co-Working Space</div>
+    <div class="px-avatars">
+      <div class="px-av">AR</div>
+      <div class="px-av">PM</div>
+      <div class="px-av">SK</div>
+      <div class="px-av">RV</div>
+    </div>
+    <div class="px-r-more">+236 more members active</div>
+  </div>
+
+  <!-- Centre content -->
+  <div class="parallax-inner">
+    <div class="parallax-eyebrow">The RRC Co-Working Space Experience</div>
+    <h2 class="parallax-headline">
+      Built for the<br>
+      <em>Relentless</em><br>
+      Achiever
+    </h2>
+    <p class="parallax-sub">A space that moves with your ambition. From sunrise sprints to late-night launches — RRC Co-Working Space is always open, always ready.</p>
+    <div class="parallax-actions">
+      <a href="#pricing" class="btn-orange">Start Your Journey</a>
+      <a href="#gallery" class="btn-outline-orange">See the Space</a>
+    </div>
+  </div>
+
+  <!-- Bottom chips -->
+  <!-- <div class="parallax-chips">
+    <div class="p-chip"><span class="p-chip-dot"></span>24 / 7 Access — Always Open</div>
+    <div class="p-chip"><span class="p-chip-dot"></span>10 Gbps Fibre Internet</div>
+    <div class="p-chip"><span class="p-chip-dot"></span>1,200+ Active Members</div>
+    <div class="p-chip"><span class="p-chip-dot"></span>3 Prime Locations</div>
+  </div> -->
+
+  <!-- Scroll cue -->
+  <div class="parallax-cue">
+    <div class="cue-line"></div>
+    <span class="cue-txt">Scroll</span>
+  </div>
+
+</div>
+<!-- SPACES -->
+<section class="spaces" id="spaces">
+  <div class="spaces-head">
+    <div>
+      <div class="stag reveal">Our Spaces</div>
+      <h2 class="spaces-title reveal d1">Curated for every<br>way you work</h2>
+    </div>
+    <p class="spaces-sub reveal from-right">From solo deep-work to full team off-sites — a perfectly designed environment for every need.</p>
+  </div>
+  <div class="spaces-grid">
+    <div class="s-card reveal">
+      <div class="s-card-img"><img src="https://images.unsplash.com/photo-1568992688065-536aad8a12f6?w=900&auto=format&fit=crop&q=80" alt="Hot Desk"/><div class="s-badge">Most Popular</div></div>
+      <div class="s-card-body"><h3 class="s-card-title">Hot Desk</h3><p class="s-card-text">A fresh energised seat every day in our vibrant open floor. Perfect for freelancers and digital nomads.</p><div class="s-card-foot"><div class="s-price">₹499 <span>/ day</span></div><a href="#pricing" class="s-link">→</a></div></div>
+    </div>
+    <div class="s-card reveal d1">
+      <div class="s-card-img"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80" alt="Dedicated Desk"/></div>
+      <div class="s-card-body"><h3 class="s-card-title">Dedicated Desk</h3><p class="s-card-text">Your own permanent desk in a shared environment. Lock it, personalise it, own it every day.</p><div class="s-card-foot"><div class="s-price">₹7,999 <span>/ mo</span></div><a href="#pricing" class="s-link">→</a></div></div>
+    </div>
+    <div class="s-card reveal d2">
+      <div class="s-card-img"><img src="https://images.unsplash.com/photo-1573167507387-6b4b98cb7c13?w=900&auto=format&fit=crop&q=80" alt="Private Office"/><div class="s-badge">Best Value</div></div>
+      <div class="s-card-body"><h3 class="s-card-title">Private Office</h3><p class="s-card-text">Fully enclosed, acoustically designed suites for teams of 2–20. Brand it, secure it, grow in it.</p><div class="s-card-foot"><div class="s-price">₹24,999 <span>/ mo</span></div><a href="#pricing" class="s-link">→</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="exp-imgs reveal from-left">
+    <div class="exp-main"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=900&auto=format&fit=crop&q=80" alt="Team at work"/></div>
+    <div class="exp-sec"><img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600&auto=format&fit=crop&q=80" alt="Coffee break"/></div>
+    <div class="exp-pill"><span class="exp-pill-n">5★</span><span class="exp-pill-l">Rated</span></div>
+  </div>
+  <div class="reveal from-right">
+    <div class="stag">The RRC Co-Working Space Difference</div>
+    <h2 class="exp-title">Designed for <span>deep work</span><br>and bold thinking</h2>
+    <p class="exp-body">Every detail at RRC Co-Working Space has been obsessed over — from acoustic panelling to colour temperature. We've engineered an environment that minimises distraction and amplifies your best ideas.</p>
+    <div class="perks">
+      <div class="perk"><span class="perk-icon">☕</span><div class="perk-name">Artisan Café</div><div class="perk-desc">Specialty coffee, healthy snacks and full meals on-site.</div></div>
+      <div class="perk"><span class="perk-icon">🎙️</span><div class="perk-name">Podcast Studio</div><div class="perk-desc">Pro-grade recording with full soundproofing.</div></div>
+      <div class="perk"><span class="perk-icon">🌿</span><div class="perk-name">Biophilic Design</div><div class="perk-desc">Living walls and natural light for mental clarity.</div></div>
+      <div class="perk"><span class="perk-icon">🔒</span><div class="perk-name">24/7 Access</div><div class="perk-desc">Keycard entry, CCTV and secure lockers, always on.</div></div>
+    </div>
+    <a href="#pricing" class="btn-orange">See All Plans</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-sec" id="gallery">
+  <div class="gallery-head">
+    <div class="stag reveal">Our Spaces</div>
+    <h2 class="gallery-head-title reveal d1">A space for every mood</h2>
+  </div>
+  <div class="gallery-mosaic">
+    <div class="g-item reveal"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1200&auto=format&fit=crop&q=80" alt="Open floor"/><div class="g-cap">Open Floor</div></div>
+    <div class="g-item reveal d1"><img src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?w=600&auto=format&fit=crop&q=80" alt="Phone pod"/><div class="g-cap">Phone Pods</div></div>
+    <div class="g-item reveal d2"><img src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?w=600&auto=format&fit=crop&q=80" alt="Event hall"/><div class="g-cap">Event Hall</div></div>
+    <div class="g-item reveal d3"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600&auto=format&fit=crop&q=80" alt="Night view"/><div class="g-cap">After Hours</div></div>
+    <div class="g-item reveal d1"><img src="https://images.unsplash.com/photo-1571624436279-b272aff752b5?w=1200&auto=format&fit=crop&q=80" alt="Café bar"/><div class="g-cap">Café Bar</div></div>
+    <div class="g-item reveal d2"><img src="https://images.unsplash.com/photo-1568992688065-536aad8a12f6?w=600&auto=format&fit=crop&q=80" alt="Lounge"/><div class="g-cap">Lounge</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     DEEP 3-LAYER PARALLAX SECTION
+     Placed between Gallery ↔ Testimonials
+══════════════════════════════════════════ -->
+<div class="pxs" id="deepPxs">
+
+  <!-- ── LAYER 1 · BACKGROUND (slowest ~30% scroll speed) ── -->
+  <div class="layer-back" id="layerBack">
+    <img
+      src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=2000&auto=format&fit=crop&q=88"
+      alt="Nexus coworking space"
+    />
+  </div>
+
+  <!-- ── LAYER 2 · MID  (floating shapes ~55% scroll speed) ── -->
+  <div class="layer-mid" id="layerMid">
+
+    <!-- Floating orange circles -->
+    <div class="pxs-shape" style="width:320px;height:320px;top:-60px;left:-80px;--fd:7s;opacity:.12"></div>
+    <div class="pxs-shape" style="width:180px;height:180px;bottom:60px;right:10%;--fd:9s;opacity:.1"></div>
+    <div class="pxs-shape" style="width:80px;height:80px;top:38%;right:18%;--fd:5s;opacity:.18"></div>
+    <div class="pxs-shape" style="width:52px;height:52px;top:25%;left:22%;--fd:8s;opacity:.2"></div>
+
+    <!-- Dot-grid texture panels -->
+    <div class="pxs-dot-grid" style="top:14%;left:6%;--fd:10s"></div>
+    <div class="pxs-dot-grid" style="bottom:12%;right:8%;--fd:8s;width:120px;height:120px"></div>
+
+    <!-- Orbit rings -->
+    <div class="pxs-ring" style="width:480px;height:480px;top:50%;left:50%;margin:-240px 0 0 -240px;--rr:24s"></div>
+    <div class="pxs-ring" style="width:260px;height:260px;top:50%;left:50%;margin:-130px 0 0 -130px;--rr:16s;animation-direction:reverse"></div>
+
+    <!-- Scan line -->
+    <div class="pxs-line" style="top:50%"></div>
+
+    <!-- SVG desk / person silhouette icons -->
+    <!-- Person silhouette -->
+    <svg class="pxs-icon" style="top:22%;left:8%;--fi:6s;width:52px" viewBox="0 0 40 60" fill="white">
+      <circle cx="20" cy="10" r="8"/>
+      <path d="M6 55 Q6 32 20 32 Q34 32 34 55Z"/>
+    </svg>
+    <!-- Monitor / desk -->
+    <svg class="pxs-icon" style="top:60%;left:12%;--fi:9s;width:60px" viewBox="0 0 64 48" fill="white">
+      <rect x="4" y="4" width="56" height="34" rx="3"/>
+      <rect x="24" y="38" width="16" height="4"/>
+      <rect x="18" y="42" width="28" height="3" rx="1"/>
+    </svg>
+    <!-- WiFi waves -->
+    <svg class="pxs-icon" style="top:28%;right:10%;--fi:7s;width:48px" viewBox="0 0 48 36" fill="none" stroke="white" stroke-width="3" stroke-linecap="round">
+      <path d="M4 18 Q12 4 24 4 Q36 4 44 18"/>
+      <path d="M10 24 Q16 13 24 13 Q32 13 38 24"/>
+      <path d="M17 30 Q20 24 24 24 Q28 24 31 30"/>
+      <circle cx="24" cy="35" r="2" fill="white"/>
+    </svg>
+    <!-- Coffee mug -->
+    <svg class="pxs-icon" style="bottom:24%;right:14%;--fi:8s;width:44px" viewBox="0 0 40 40" fill="white">
+      <rect x="4" y="10" width="24" height="22" rx="3"/>
+      <path d="M28 14 Q38 14 38 22 Q38 30 28 30" fill="none" stroke="white" stroke-width="3"/>
+      <rect x="8" y="32" width="16" height="3" rx="1"/>
+    </svg>
+
+  </div>
+
+  <!-- ── LAYER 3 · FOREGROUND (text — normal to slight speed) ── -->
+  <div class="layer-front" id="layerFront">
+
+    <div class="pxs-eyebrow">Premium Co-Working</div>
+
+    <h2 class="pxs-h1">
+      Work Without<br>
+      <em>Limits</em>
+    </h2>
+
+    <p class="pxs-sub">
+      Experience productivity in a premium co-working space — where world-class
+      infrastructure meets an inspiring community of builders.
+    </p>
+
+    <a href="#contact" class="pxs-cta">
+      Book a Free Tour
+      <span class="pxs-cta-arrow">→</span>
+    </a>
+
+    <!-- Trust chips -->
+    <div class="pxs-chips">
+      <div class="pxs-chip"><span class="pxs-cdot"></span>10 Gbps Internet</div>
+      <div class="pxs-chip"><span class="pxs-cdot"></span>24 / 7 Access</div>
+      <div class="pxs-chip"><span class="pxs-cdot"></span>1,200+ Members</div>
+      <div class="pxs-chip"><span class="pxs-cdot"></span>No Lock-in Contract</div>
+    </div>
+
+  </div>
+
+  <!-- Scroll mouse cue -->
+  <div class="pxs-cue" onclick="document.getElementById('testimonials').scrollIntoView({behavior:'smooth'})">
+    <div class="pxs-mouse"><div class="pxs-wheel"></div></div>
+    <span class="pxs-cue-lbl">Scroll</span>
+  </div>
+
+</div>
+
+<!-- TESTIMONIALS v2 — Face Photos + Auto-scroll Carousel -->
+<section class="testi" id="testimonials">
+
+  <div class="testi-head">
+    <div class="testi-head-left">
+      <div class="stag reveal">Member Stories</div>
+      <h2 class="testi-title reveal d1">Real people,<br><span>real results</span></h2>
+    </div>
+    <div class="testi-controls reveal from-right">
+      <button class="tc-btn" id="tcPrev" aria-label="Previous">&#8592;</button>
+      <div class="tc-progress"><div class="tc-bar" id="tcBar"></div></div>
+      <button class="tc-btn" id="tcNext" aria-label="Next">&#8594;</button>
+    </div>
+  </div>
+
+  <!-- ROW 1 — primary cards, scrolls left -->
+  <div class="testi-viewport" id="testiVp">
+    <div class="testi-track" id="testiTrack">
+
+      <div class="tc">
+        <span class="tc-quote">"</span>
+        <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+        <p class="tc-text">RRC Co-Working Space completely transformed how our remote team collaborates. The energy here is unlike anything in a traditional office — it's genuinely addictive.</p>
+        <div class="tc-author">
+          <div class="tc-face"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&auto=format&fit=crop&q=80" alt="Arjun Rao"/></div>
+          <div class="tc-info">
+            <div class="tc-name">Arjun Rao</div>
+            <div class="tc-role">Founder &amp; CEO</div>
+            <div class="tc-company">Stackburst.io</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tc">
+        <span class="tc-quote">"</span>
+        <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+        <p class="tc-text">As a solo designer I was sceptical. The community here has opened more doors than five years of networking events combined. My freelance income tripled.</p>
+        <div class="tc-author">
+          <div class="tc-face"><img src="https://images.unsplash.com/photo-1494790108755-2616b612b08c?w=200&h=200&auto=format&fit=crop&q=80" alt="Priya Menon"/></div>
+          <div class="tc-info">
+            <div class="tc-name">Priya Menon</div>
+            <div class="tc-role">UX Designer</div>
+            <div class="tc-company">Studio Priya</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tc">
+        <span class="tc-quote">"</span>
+        <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+        <p class="tc-text">The private offices are premium — better acoustics and build quality than most corporate HQs I've worked from. Worth every single rupee.</p>
+        <div class="tc-author">
+          <div class="tc-face"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&auto=format&fit=crop&q=80" alt="Siddharth Kumar"/></div>
+          <div class="tc-info">
+            <div class="tc-name">Siddharth Kumar</div>
+            <div class="tc-role">VP Engineering</div>
+            <div class="tc-company">Zoyo Technologies</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tc">
+        <span class="tc-quote">"</span>
+        <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+        <p class="tc-text">The rooftop lounge is where I've had my best brainstorming sessions. Sunsets + fast WiFi + great coffee is an absolute superpower for creativity.</p>
+        <div class="tc-author">
+          <div class="tc-face"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&auto=format&fit=crop&q=80" alt="Nandita Agarwal"/></div>
+          <div class="tc-info">
+            <div class="tc-name">Nandita Agarwal</div>
+            <div class="tc-role">Creative Director</div>
+            <div class="tc-company">Studio N</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tc">
+        <span class="tc-quote">"</span>
+        <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+        <p class="tc-text">We scaled from 3 to 40 people without ever leaving RRC Co-Working Space. The flexibility and the community are something no traditional lease could ever replicate.</p>
+        <div class="tc-author">
+          <div class="tc-face"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&auto=format&fit=crop&q=80" alt="Ravi Venkat"/></div>
+          <div class="tc-info">
+            <div class="tc-name">Ravi Venkat</div>
+            <div class="tc-role">CEO &amp; Co-founder</div>
+            <div class="tc-company">Morvana Labs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tc">
+        <span class="tc-quote">"</span>
+        <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+        <p class="tc-text">Switching to RRC Co-Working Space was the best business decision I made this year. The speed of the internet alone saved us from missed deadlines multiple times.</p>
+        <div class="tc-author">
+          <div class="tc-face"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&auto=format&fit=crop&q=80" alt="Meera Krishnan"/></div>
+          <div class="tc-info">
+            <div class="tc-name">Meera Krishnan</div>
+            <div class="tc-role">Product Manager</div>
+            <div class="tc-company">Finlyt Inc.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ROW 2 — smaller cards, scrolls opposite (right→left slower) -->
+  <div class="testi-row2" id="testiVp2">
+    <div class="testi-track2" id="testiTrack2">
+
+      <div class="tc sm">
+        <span class="tc-quote">"</span>
+        <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+        <p class="tc-text">The podcast studio is world-class. Recorded our whole season here and the production quality shows.</p>
+        <div class="tc-author">
+          <div class="tc-face"><img src="https://images.unsplash.com/photo-1463453091185-61582044d556?w=200&h=200&auto=format&fit=crop&q=80" alt="Kiran Desai"/></div>
+          <div class="tc-info">
+            <div class="tc-name">Kiran Desai</div>
+            <div class="tc-role">Podcast Host</div>
+            <div class="tc-company">The Founder Files</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tc sm">
+        <span class="tc-quote">"</span>
+        <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+        <p class="tc-text">Their team events introduced me to three co-founders. The community ROI here is off the charts.</p>
+        <div class="tc-author">
+          <div class="tc-face"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&auto=format&fit=crop&q=80" alt="Divya Shah"/></div>
+          <div class="tc-info">
+            <div class="tc-name">Divya Shah</div>
+            <div class="tc-role">Startup Founder</div>
+            <div class="tc-company">Grovo Health</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tc sm">
+        <span class="tc-quote">"</span>
+        <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+        <p class="tc-text">I close more deals now because I bring clients to the RRC Co-Working Space boardroom. It signals you mean business.</p>
+        <div class="tc-author">
+          <div class="tc-face"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&auto=format&fit=crop&q=80" alt="Anand Pillai"/></div>
+          <div class="tc-info">
+            <div class="tc-name">Anand Pillai</div>
+            <div class="tc-role">Sales Director</div>
+            <div class="tc-company">Zenith Ventures</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tc sm">
+        <span class="tc-quote">"</span>
+        <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+        <p class="tc-text">RRC Co-Working Space feels like a premium hotel lobby but built for work. Every visit is an experience, not just a desk.</p>
+        <div class="tc-author">
+          <div class="tc-face"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&auto=format&fit=crop&q=80" alt="Sneha Iyer"/></div>
+          <div class="tc-info">
+            <div class="tc-name">Sneha Iyer</div>
+            <div class="tc-role">Brand Strategist</div>
+            <div class="tc-company">Bloom Studio</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tc sm">
+        <span class="tc-quote">"</span>
+        <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+        <p class="tc-text">As an engineer I need silence and speed. RRC Co-Working Space delivers both. Private VLANs are a game-changer.</p>
+        <div class="tc-author">
+          <div class="tc-face"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&h=200&auto=format&fit=crop&q=80" alt="Rohan Mehta"/></div>
+          <div class="tc-info">
+            <div class="tc-name">Rohan Mehta</div>
+            <div class="tc-role">Senior Engineer</div>
+            <div class="tc-company">ByteCraft</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tc sm">
+        <span class="tc-quote">"</span>
+        <div class="tc-stars"><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div><div class="tc-star"></div></div>
+        <p class="tc-text">The café menu changes weekly and the food is genuinely good. I stopped ordering Swiggy from the day I joined.</p>
+        <div class="tc-author">
+          <div class="tc-face"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&auto=format&fit=crop&q=80" alt="Lavanya Rao"/></div>
+          <div class="tc-info">
+            <div class="tc-name">Lavanya Rao</div>
+            <div class="tc-role">Content Creator</div>
+            <div class="tc-company">Self-employed</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- dot indicators -->
+  <div class="testi-dots" id="testiDots"></div>
+
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-head">
+    <div class="stag reveal">Membership Plans</div>
+    <h2 class="pricing-title reveal d1">Simple, honest pricing</h2>
+  </div>
+  <div class="pricing-grid">
+    <div class="p-card reveal">
+      <div class="p-plan">Starter</div><div class="p-amount">₹3,999</div><div class="p-period">per month</div><div class="p-hr"></div>
+      <ul class="p-feats"><li>10 Hot Desk days / month</li><li>4 Meeting room hours</li><li>High-speed WiFi</li><li>Community events</li><li>Café &amp; lounge access</li></ul>
+      <a href="#contact" class="p-btn">Get Started</a>
+    </div>
+    <div class="p-card hot reveal d1">
+      <div class="p-hot-badge">Most Popular</div>
+      <div class="p-plan">Professional</div><div class="p-amount">₹8,999</div><div class="p-period">per month</div><div class="p-hr"></div>
+      <ul class="p-feats"><li>Unlimited Hot Desk</li><li>10 Meeting room hours</li><li>Priority event booking</li><li>Podcast studio — 2 hrs/mo</li><li>Mail handling &amp; storage</li><li>Dedicated desk (add-on)</li></ul>
+      <a href="#contact" class="p-btn">Get Started</a>
+    </div>
+    <div class="p-card reveal d2">
+      <div class="p-plan">Enterprise</div><div class="p-amount">₹24,999</div><div class="p-period">per month</div><div class="p-hr"></div>
+      <ul class="p-feats"><li>Private lockable office</li><li>Unlimited meeting rooms</li><li>Custom branding in space</li><li>Dedicated success manager</li><li>24/7 premium access</li><li>Unlimited podcast studio</li></ul>
+      <a href="#contact" class="p-btn">Contact Sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta" id="contact">
+  <div class="cta-circle"></div>
+  <div class="reveal from-left">
+    <div class="cta-label">Ready to start?</div>
+    <h2 class="cta-title">Find your<br>perfect space</h2>
+    <p class="cta-sub">Book a free 1-hour tour and experience RRC Co-Working Space yourself.</p>
+  </div>
+  <div class="cta-right reveal from-right">
+    <a href="#" class="btn-orange-lg">Book a Free Tour</a>
+    <div class="cta-note">No commitment. Just coffee &amp; a conversation.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <span class="foot-logo">RRC<span> CO-Working Space</span></span>
+      <p class="foot-tag">Premium coworking spaces built for the ambitious. Where ideas meet infrastructure.</p>
+      <div class="foot-social">
+        <a href="#" class="soc">𝕏</a><a href="#" class="soc">in</a><a href="#" class="soc">ig</a><a href="#" class="soc">yt</a>
+      </div>
+    </div>
+    <div><div class="foot-col-title">Spaces</div><ul class="foot-links"><li><a href="#">Hot Desks</a></li><li><a href="#">Dedicated Desks</a></li><li><a href="#">Private Offices</a></li><li><a href="#">Meeting Rooms</a></li><li><a href="#">Event Spaces</a></li></ul></div>
+    <div><div class="foot-col-title">Company</div><ul class="foot-links"><li><a href="#">About Us</a></li><li><a href="#">Community</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div><div class="foot-col-title">Locations</div><ul class="foot-links"><li><a href="#">Thanjavur</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <span class="foot-copy">© 2026 Branzyne. All rights reserved.</span>
+    <div class="foot-legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+  </div>
+</footer>
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.s-card,.perk,.g-item,.t-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='20px';cur.style.height='20px';curR.style.width='60px';curR.style.height='60px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';curR.style.width='38px';curR.style.height='38px';});
+});
+
+/* NAV */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+
+/* HERO SLIDER */
+const slides=document.querySelectorAll('.slide');
+const dots=document.querySelectorAll('.dot');
+const thumbs=document.querySelectorAll('.thumb');
+let cur_s=0,timer;
+function goTo(i){
+  slides[cur_s].classList.remove('active');
+  dots[cur_s].classList.remove('active');
+  thumbs[cur_s].classList.remove('active');
+  cur_s=i;
+  slides[cur_s].classList.add('active');
+  dots[cur_s].classList.add('active');
+  thumbs[cur_s].classList.add('active');
+}
+function next(){goTo((cur_s+1)%slides.length);}
+function startAuto(){timer=setInterval(next,4500);}
+function stopAuto(){clearInterval(timer);}
+startAuto();
+dots.forEach(d=>d.addEventListener('click',()=>{stopAuto();goTo(+d.dataset.i);startAuto();}));
+thumbs.forEach(t=>t.addEventListener('click',()=>{stopAuto();goTo(+t.dataset.i);startAuto();}));
+
+/* SMOOTH ANCHORS */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+
+/* SCROLL REVEAL */
+const revs=document.querySelectorAll('.reveal');
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.12,rootMargin:'0px 0px -36px 0px'});
+revs.forEach(el=>ro.observe(el));
+
+/* ══ DEEP 3-LAYER PARALLAX ══
+   Layer speeds (fraction of scroll offset from section centre):
+     back  → 0.30  (slowest)
+     mid   → 0.55
+     front → 0.10  (slight drift — keeps text readable)
+*/
+(function(){
+  const section   = document.getElementById('deepPxs');
+  const lBack     = document.getElementById('layerBack');
+  const lMid      = document.getElementById('layerMid');
+  const lFront    = document.getElementById('layerFront');
+  if(!section) return;
+
+  const SPEED_BACK  = 0.30;
+  const SPEED_MID   = 0.55;
+  const SPEED_FRONT = 0.10;
+
+  // Reveal trigger
+  const pxsObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) section.classList.add('pxs-active');
+    });
+  },{threshold:0.15});
+  pxsObs.observe(section);
+
+  let rafId = null;
+  let lastSY = -1;
+
+  function tick(){
+    const sy = window.scrollY;
+    if(sy === lastSY){ rafId = requestAnimationFrame(tick); return; }
+    lastSY = sy;
+
+    const rect   = section.getBoundingClientRect();
+    const vh     = window.innerHeight;
+    // Skip if far off screen
+    if(rect.bottom < -300 || rect.top > vh + 300){
+      rafId = requestAnimationFrame(tick);
+      return;
+    }
+
+    // Offset from section visual centre to viewport centre
+    const centre = rect.top + rect.height / 2 - vh / 2;
+
+    // Each layer moves at its own fraction
+    const yBack  = centre * SPEED_BACK;
+    const yMid   = centre * SPEED_MID;
+    const yFront = centre * SPEED_FRONT;
+
+    lBack.style.transform  = `translateY(${yBack}px)`;
+    lMid.style.transform   = `translateY(${yMid}px)`;
+    lFront.style.transform = `translateY(${yFront}px)`;
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  // Start RAF loop
+  rafId = requestAnimationFrame(tick);
+
+  // Pause when tab hidden
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){ cancelAnimationFrame(rafId); }
+    else { rafId = requestAnimationFrame(tick); }
+  });
+})();
+
+/* ── TESTIMONIALS CAROUSEL ── */
+(function(){
+  const track  = document.getElementById('testiTrack');
+  const track2 = document.getElementById('testiTrack2');
+  const dotsEl = document.getElementById('testiDots');
+  const barEl  = document.getElementById('tcBar');
+  const prevBtn= document.getElementById('tcPrev');
+  const nextBtn= document.getElementById('tcNext');
+  if(!track) return;
+
+  const cards = Array.from(track.querySelectorAll('.tc'));
+  const total = cards.length;
+  const gap   = 24;
+  let cur     = 0;
+  let autoTimer, barTimer, barPct = 0;
+  const AUTO_MS = 3800;
+  const CARD_W  = () => cards[0].offsetWidth + gap;
+
+  // Build dots
+  cards.forEach((_,i)=>{
+    const d = document.createElement('div');
+    d.className='tdi'+(i===0?' on':'');
+    d.addEventListener('click',()=>goTo(i));
+    dotsEl.appendChild(d);
+  });
+
+  function updateDots(){
+    dotsEl.querySelectorAll('.tdi').forEach((d,i)=>{
+      d.classList.toggle('on', i===cur);
+    });
+  }
+
+  function goTo(idx, wrap=false){
+    cur = ((idx % total) + total) % total;
+    const offset = cur * CARD_W();
+    track.style.transform = `translateX(-${offset}px)`;
+    updateDots();
+    resetBar();
+  }
+
+  // Row 2 scrolls in reverse at slower speed
+  let row2Pos = 0;
+  function animRow2(){
+    const cards2 = Array.from(track2.querySelectorAll('.tc'));
+    if(!cards2.length) return;
+    const w2 = cards2[0].offsetWidth + gap;
+    const totalW = w2 * cards2.length;
+    row2Pos -= 0.45;
+    if(Math.abs(row2Pos) >= totalW/2) row2Pos = 0;
+    track2.style.transform = `translateX(${row2Pos}px)`;
+    requestAnimationFrame(animRow2);
+  }
+  // Duplicate row2 for seamless loop
+  const orig2 = track2.innerHTML;
+  track2.innerHTML = orig2 + orig2;
+  animRow2();
+
+  // Progress bar
+  function resetBar(){ barPct=0; barEl.style.transition='none'; barEl.style.width='0%'; clearInterval(barTimer);
+    setTimeout(()=>{ barEl.style.transition=`width ${AUTO_MS}ms linear`; barEl.style.width='100%'; },30);
+  }
+
+  function startAuto(){
+    clearInterval(autoTimer);
+    autoTimer = setInterval(()=>goTo(cur+1),AUTO_MS);
+    resetBar();
+  }
+  function stopAuto(){ clearInterval(autoTimer); clearInterval(barTimer); barEl.style.transition='none'; }
+
+  prevBtn.addEventListener('click',()=>{ stopAuto(); goTo(cur-1); startAuto(); });
+  nextBtn.addEventListener('click',()=>{ stopAuto(); goTo(cur+1); startAuto(); });
+
+  // Pause on hover
+  const vp = document.getElementById('testiVp');
+  vp.addEventListener('mouseenter', stopAuto);
+  vp.addEventListener('mouseleave', startAuto);
+
+  // Touch / swipe
+  let tx0=0;
+  vp.addEventListener('touchstart',e=>{ tx0=e.touches[0].clientX; },{passive:true});
+  vp.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-tx0;
+    if(Math.abs(dx)>40){ stopAuto(); goTo(dx<0?cur+1:cur-1); startAuto(); }
+  },{passive:true});
+
+  startAuto();
+})();
+
+/* PARALLAX SCROLL */
+const pxBanner = document.getElementById('parallaxBanner');
+const pxBg     = document.getElementById('parallaxBg');
+function updateParallax(){
+  if(!pxBanner||!pxBg) return;
+  const rect   = pxBanner.getBoundingClientRect();
+  const vh     = window.innerHeight;
+  // only run when banner is near viewport
+  if(rect.bottom < -200 || rect.top > vh + 200) return;
+  const center = rect.top + rect.height / 2 - vh / 2;
+  // image travels at 40% of scroll speed → depth feel
+  const shift  = center * 0.38;
+  pxBg.style.transform = `translateY(${shift}px)`;
+}
+
+// In-view reveal
+const pxObserver = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('in-view');
+  });
+},{threshold:0.15});
+if(pxBanner) pxObserver.observe(pxBanner);
+
+window.addEventListener('scroll', updateParallax, {passive:true});
+window.addEventListener('resize', updateParallax, {passive:true});
+updateParallax();
+
+const hamburger=document.getElementById('hamburger');
+const drawer=document.getElementById('drawer');
+const drawerClose=document.getElementById('drawerClose');
+function openDrawer(){drawer.classList.add('open');hamburger.classList.add('open');document.body.style.overflow='hidden';}
+function closeDrawer(){drawer.classList.remove('open');hamburger.classList.remove('open');document.body.style.overflow='';}
+hamburger.addEventListener('click',()=>drawer.classList.contains('open')?closeDrawer():openDrawer());
+drawerClose.addEventListener('click',closeDrawer);
+document.querySelectorAll('.drawer-link,.drawer-cta').forEach(a=>a.addEventListener('click',()=>{closeDrawer();const t=document.querySelector(a.getAttribute('href'));if(t){setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),350);}}));
+
+function countUp(el,target,fmt,dur=1800){
+  let start;
+  const step=ts=>{
+    if(!start)start=ts;
+    const p=Math.min((ts-start)/dur,1),e=1-Math.pow(1-p,3),v=Math.floor(e*target);
+    if(fmt==='K+')el.textContent=(v>=1000?(v/1000).toFixed(1)+'K':v)+'+';
+    else el.textContent=v+fmt;
+    if(p<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    countUp(document.getElementById('s1'),1200,'K+');
+    countUp(document.getElementById('s2'),3,'');
+    countUp(document.getElementById('s3'),98,'%');
+    co.disconnect();
+  }
+}),{threshold:.5});
+co.observe(document.querySelector('.hero-stats'));
+// video
+/* ── VIDEO HERO ── */
+(function(){
+  const video    = document.getElementById('heroVideo');
+  const wrap     = document.getElementById('heroVideoWrap');
+  const muteBtn  = document.getElementById('heroMuteBtn');
+  if(!video) return;
+ 
+  /* Scale-down animation once loaded */
+  video.addEventListener('canplaythrough',()=>{
+    wrap.classList.add('loaded');
+  },{once:true});
+ 
+  /* Ensure autoplay on mobile (needs muted) */
+  video.muted = true;
+  video.play().catch(()=>{
+    /* Autoplay blocked — show poster image gracefully */
+    wrap.style.background='url(https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&auto=format&fit=crop&q=80) center/cover no-repeat';
+  });
+ 
+  /* Mute / Unmute toggle */
+  let muted = true;
+  muteBtn.addEventListener('click',()=>{
+    muted = !muted;
+    video.muted = muted;
+    muteBtn.textContent = muted ? '🔇' : '🔊';
+    muteBtn.title = muted ? 'Unmute' : 'Mute';
+  });
+ 
+  /* Pause video when tab is hidden (battery saver) */
+  document.addEventListener('visibilitychange',()=>{
+    document.hidden ? video.pause() : video.play().catch(()=>{});
+  });
+})();
+</script>
+</body>
+</html>
